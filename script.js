@@ -58,7 +58,7 @@ async function analyzeSentiment() {
         
         // Mensagens de erro específicas
         if (error.message.includes('Failed to fetch') || error.message === 'NetworkError when attempting to fetch resource.') {
-            showError('Não foi possível conectar à API. Verifique se o servidor está rodando em http://127.0.0.1:8000');
+            showError('Não foi possível conectar à API.');
         } else {
             showError(`Erro ao analisar o texto: ${error.message}`);
         }
@@ -82,13 +82,13 @@ function displayResult(data) {
     
     if (label === 'Hate Speech') {
         cssClass = 'hate-speech';
-        labelText = '🚨 Discurso de Ódio';
+        labelText = ' Discurso de Ódio';
     } else if (label === 'Offensive Language') {
         cssClass = 'offensive-language';
-        labelText = '⚠️ Linguagem Ofensiva';
+        labelText = ' Linguagem Ofensiva';
     } else if (label === 'Neutral') {
         cssClass = 'neutral';
-        labelText = '✅ Neutro';
+        labelText = ' Neutro';
     }
     
     // Atualizar o conteúdo
