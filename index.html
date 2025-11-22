@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detector de Discurso de Ódio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Detector de Discurso de Ódio</h1>
+        
+        <div class="input-section">
+            <textarea 
+                id="textInput" 
+                class="text-input" 
+                placeholder="Digite o texto em inglês..."
+                rows="6"
+            ></textarea>
+            
+            <button id="analyzeBtn" class="analyze-btn">
+                Analisar
+            </button>
+        </div>
+        
+        <div id="resultContainer" class="result-container hidden">
+            <div class="result-content">
+                <h2 class="result-label"></h2>
+                <p class="result-confidence"></p>
+            </div>
+        </div>
+        
+        <div id="errorContainer" class="error-container hidden">
+            <p class="error-message"></p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

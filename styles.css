@@ -1,0 +1,196 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    color: #f5f5f5;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    background: rgba(30, 30, 46, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+.input-section {
+    margin-bottom: 20px;
+}
+
+.text-input {
+    width: 100%;
+    padding: 15px;
+    background: rgba(20, 20, 32, 0.8);
+    border: 2px solid rgba(102, 126, 234, 0.3);
+    border-radius: 12px;
+    color: #f5f5f5;
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.text-input:focus {
+    outline: none;
+    border-color: #667eea;
+    background: rgba(20, 20, 32, 1);
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+.text-input::placeholder {
+    color: #9ca3af;
+}
+
+.analyze-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.analyze-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.analyze-btn:active {
+    transform: translateY(0);
+}
+
+.analyze-btn:disabled {
+    background: linear-gradient(135deg, #4b5563 0%, #6b7280 100%);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.analyze-btn.loading {
+    background: linear-gradient(135deg, #4b5563 0%, #6b7280 100%);
+    box-shadow: none;
+}
+
+.result-container,
+.error-container {
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 16px;
+    animation: fadeIn 0.5s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+.result-container {
+    background: rgba(20, 20, 32, 0.9);
+    border: 2px solid;
+    backdrop-filter: blur(10px);
+}
+
+.result-container.hate-speech {
+    border-color: #ef4444;
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(20, 20, 32, 0.9) 100%);
+}
+
+.result-container.offensive-language {
+    border-color: #f59e0b;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(20, 20, 32, 0.9) 100%);
+}
+
+.result-container.neutral {
+    border-color: #10b981;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(20, 20, 32, 0.9) 100%);
+}
+
+.result-content {
+    text-align: center;
+}
+
+.result-label {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.result-container.hate-speech .result-label {
+    color: #ef4444;
+}
+
+.result-container.offensive-language .result-label {
+    color: #f59e0b;
+}
+
+.result-container.neutral .result-label {
+    color: #10b981;
+}
+
+.result-confidence {
+    font-size: 1.2rem;
+    color: #d1d5db;
+    font-weight: 500;
+}
+
+.error-container {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(20, 20, 32, 0.9) 100%);
+    border: 2px solid #ef4444;
+    backdrop-filter: blur(10px);
+}
+
+.error-message {
+    text-align: center;
+    color: #fecaca;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 25px;
+    }
+    
+    .title {
+        font-size: 1.5rem;
+    }
+}
